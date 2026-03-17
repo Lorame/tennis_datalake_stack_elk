@@ -39,3 +39,21 @@ metastore_db/
 # OS files
 .DS_Store
 Thumbs.db
+
+#  Sécurité 
+kaggle.json
+.env
+secrets/
+
+#  Fichiers systèmes inutiles 
+.DS_Store
+__pycache__/
+
+#  Données (On ne met pas de gros fichiers sur GitHub) 
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+
+# les archives
+
+_archive/

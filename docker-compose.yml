@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  tennis-app:
+    build: .                       
+    container_name: tennis_container
+    volumes:
+      - .:/app                     
+    ports:
+      - "8888:8888"               
+    networks:
+      - tennis_network
+    depends_on:
+      - elasticsearch 
+
+  # Moteur de recherche
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.1
+    container_name: tennis_elastic
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m" # Limite RAM à 512Mo
+    ports:
+      - "9200:9200"
+    networks:
+      - tennis_network
+
+  # Dashboard
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.11.1
+    container_name: tennis_kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+    networks:
+      - tennis_network
+
+networks:
+  tennis_network:
+    driver: bridge
